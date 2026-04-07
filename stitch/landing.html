@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#22C55E",
+                        background: "#0B0F14",
+                        surface: "#141920",
+                        "on-surface": "#E2E8F0",
+                        "on-surface-variant": "#94A3B8",
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0F14;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(20, 25, 32, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .mesh-bg {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(34, 197, 94, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(34, 197, 94, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(34, 197, 94, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(34, 197, 94, 0.05) 0px, transparent 50%);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/30">
+<!-- Sticky Navbar -->
+<nav class="fixed top-0 w-full z-[100] glass border-b border-white/5">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2 group cursor-pointer">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.5)]">
+<span class="material-symbols-outlined text-black font-bold">bolt</span>
+</div>
+<span class="text-xl font-extrabold font-headline tracking-tight text-white">AetherHealth</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">How it Works</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
+<button class="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all border border-white/10">Sign In</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden mesh-bg">
+<!-- Animated Background Elements -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full animate-pulse-slow"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-pulse-slow" style="animation-delay: 2s;"></div>
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+<div class="space-y-8 text-center lg:text-left">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-primary/20 text-primary text-xs font-bold tracking-wider uppercase">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+                        AI-Powered Biotechnology
+                    </div>
+<h1 class="text-6xl md:text-8xl font-black font-headline leading-[1.1] tracking-tight">
+                        Eat Smart.<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-green-400 to-emerald-500 text-glow">Live Better.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 font-body leading-relaxed">
+                        AI-powered food intelligence in seconds. Decode your nutrition, optimize your metabolism, and unlock your biological potential.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+<button class="bg-primary text-black px-10 py-5 rounded-2xl font-black text-lg transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(34,197,94,0.4)] active:scale-95">
+                            Start Analysis
+                        </button>
+<button class="glass px-10 py-5 rounded-2xl font-bold text-lg transition-all hover:bg-white/10">
+                            Watch Demo
+                        </button>
+</div>
+</div>
+<!-- Floating UI Cards (Demo Preview) -->
+<div class="relative h-[500px] hidden lg:block">
+<!-- Main Card -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 aspect-[9/16] glass rounded-[2.5rem] p-6 shadow-2xl border-white/10 rotate-3 z-20">
+<div class="flex justify-between items-center mb-8">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<div class="w-8 h-8 rounded-full bg-white/10"></div>
+</div>
+<div class="space-y-6">
+<div class="h-40 w-full rounded-2xl bg-gradient-to-br from-primary/20 to-transparent flex items-center justify-center overflow-hidden border border-white/5">
+<img alt="Food scan" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfwjA_DSZVY3P9mNjQv8Y6dTqvEJBkS_esamYS0ygt13hKwOmCS4ZXIdUMz6BUQ5JGlSW9A0yRFZKBrjSUWNWZHkuaris9KCBv67SCt5IRbFj8hny4v-yNo1QESEHXqYBQRKvcexPrZQ2FNttzVkJOw1S092xOEkkfWJ0uWYKlB8W36DvaxHysEuxpgIcLNn-oN_BFxW-S28zMnRpujqBaPv46gT02NtyWi1-_04oAK0UdMxddXuC5WuxbEm9CDP0oBeKBMeZz9NM"/>
+</div>
+<div class="space-y-4">
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<div class="h-2 w-2/3 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-1/2"></div>
+</div>
+</div>
+<div class="pt-4 border-t border-white/5">
+<div class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Health Score</div>
+<div class="text-3xl font-black font-headline text-primary">88/100</div>
+</div>
+</div>
+</div>
+<!-- Floating Snippet 1 -->
+<div class="absolute top-20 right-0 glass p-4 rounded-2xl shadow-xl border-white/10 w-48 animate-float z-30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">Protein</div>
+<div class="text-sm font-bold text-white">+24g Identified</div>
+</div>
+</div>
+</div>
+<!-- Floating Snippet 2 -->
+<div class="absolute bottom-10 left-0 glass p-4 rounded-2xl shadow-xl border-white/10 w-52 animate-float z-30" style="animation-delay: -3s;">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">Metabolism</div>
+<div class="text-sm font-bold text-white">Peak Performance</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-32 px-6" id="features">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20 space-y-4">
+<h2 class="text-4xl md:text-5xl font-headline font-black text-white">Precision Intelligence</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Our advanced biological engine provides granular insights into everything you consume.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="group p-8 rounded-[2rem] glass hover:bg-white/[0.08] transition-all duration-500 hover:-translate-y-2 border-white/5">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">photo_camera</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Scan Food</h3>
+<p class="text-on-surface-variant leading-relaxed">Instant identification using multi-spectral computer vision. Point, scan, and know exactly what's on your plate.</p>
+</div>
+<!-- Feature 2 -->
+<div class="group p-8 rounded-[2rem] glass hover:bg-white/[0.08] transition-all duration-500 hover:-translate-y-2 border-white/5">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">biotech</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Analyze Nutrition</h3>
+<p class="text-on-surface-variant leading-relaxed">Go beyond calories. Analyze micronutrients, glycemic load, and real-time inflammatory markers.</p>
+</div>
+<!-- Feature 3 -->
+<div class="group p-8 rounded-[2rem] glass hover:bg-white/[0.08] transition-all duration-500 hover:-translate-y-2 border-white/5">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-white mb-4">Get Recommendations</h3>
+<p class="text-on-surface-variant leading-relaxed">AI-driven alternatives tailored to your unique bio-profile, recovery state, and wellness goals.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-32 px-6 bg-surface/30" id="how-it-works">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24">
+<h2 class="text-4xl font-headline font-black mb-4">The Aether Workflow</h2>
+<p class="text-on-surface-variant">Three steps to biological optimization.</p>
+</div>
+<div class="relative">
+<!-- Connector Line -->
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent -translate-y-1/2"></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-16 relative z-10">
+<!-- Step 1 -->
+<div class="text-center group">
+<div class="w-20 h-20 rounded-full glass border-primary/20 flex items-center justify-center mx-auto mb-8 shadow-2xl group-hover:border-primary transition-all">
+<span class="text-2xl font-black font-headline text-primary">01</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-white">Scan</h4>
+<p class="text-on-surface-variant text-sm px-8">Snap a photo of your meal. Our AI identifies ingredients with 99% accuracy.</p>
+</div>
+<!-- Step 2 -->
+<div class="text-center group">
+<div class="w-20 h-20 rounded-full glass border-primary/20 flex items-center justify-center mx-auto mb-8 shadow-2xl group-hover:border-primary transition-all">
+<span class="text-2xl font-black font-headline text-primary">02</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-white">Analyze</h4>
+<p class="text-on-surface-variant text-sm px-8">Data is cross-referenced with your bio-metrics for a full impact assessment.</p>
+</div>
+<!-- Step 3 -->
+<div class="text-center group">
+<div class="w-20 h-20 rounded-full glass border-primary/20 flex items-center justify-center mx-auto mb-8 shadow-2xl group-hover:border-primary transition-all">
+<span class="text-2xl font-black font-headline text-primary">03</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-white">Improve</h4>
+<p class="text-on-surface-variant text-sm px-8">Get actionable adjustments to optimize focus, sleep, and longevity.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-6">
+<div class="max-w-5xl mx-auto glass rounded-[3rem] p-12 md:p-24 text-center border-white/5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-primary/5 blur-[100px] pointer-events-none"></div>
+<h2 class="text-4xl md:text-6xl font-headline font-black mb-8 relative z-10 leading-tight">Ready to Master Your<br/>Biological Data?</h2>
+<p class="text-on-surface-variant text-lg max-w-xl mx-auto mb-12 relative z-10 leading-relaxed">Join 50,000+ health enthusiasts using AetherHealth to redefine what's possible for their bodies.</p>
+<div class="relative z-10">
+<button class="bg-primary text-black px-12 py-5 rounded-2xl font-black text-xl transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(34,197,94,0.4)] active:scale-95">
+                        Get Started Now
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-white/5 py-12 px-6">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-black font-bold">bolt</span>
+</div>
+<span class="font-black font-headline tracking-tight text-white">AetherHealth AI</span>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-on-surface-variant hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-on-surface-variant hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-on-surface-variant hover:text-white transition-colors" href="#">Documentation</a>
+</div>
+<div class="text-xs text-on-surface-variant/50">
+                © 2024 AetherHealth AI. Precision for Vitality.
+            </div>
+</div>
+</footer>
+</body></html>

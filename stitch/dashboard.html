@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AetherHealth AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "background": "#0B0F14",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container": "#141920",
+                        "surface-container-high": "#1c232b",
+                        "primary": "#22C55E",
+                        "on-tertiary": "#68000a",
+                        "inverse-primary": "#006e2f",
+                        "surface-variant": "#31353b",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#ffdad7",
+                        "tertiary": "#ffb4ae",
+                        "on-primary-fixed": "#002109",
+                        "surface-container-lowest": "#06080a",
+                        "primary-fixed": "#6bff8f",
+                        "secondary": "#ffb95f",
+                        "outline": "#4b5563",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary": "#003915",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary-container": "#860011",
+                        "inverse-surface": "#e0e2ea",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#166534",
+                        "surface": "#0B0F14",
+                        "on-surface": "#e0e2ea",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-tint": "#22C55E",
+                        "surface-container-low": "#0F1318",
+                        "inverse-on-surface": "#2d3136",
+                        "secondary-fixed": "#ffddb8",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-dim": "#0B0F14",
+                        "on-secondary": "#472a00",
+                        "surface-bright": "#1c232b",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-secondary-container": "#5b3800",
+                        "outline-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "on-background": "#e0e2ea",
+                        "secondary-container": "#ee9800",
+                        "surface-container-highest": "#222a33",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ff8a83",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "transitionDuration": {
+                        "DEFAULT": "300ms"
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0B0F14;
+            color: #e0e2ea;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(20, 25, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-hover:hover {
+            background: rgba(28, 35, 43, 0.8);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(34, 197, 94, 0.05);
+        }
+        .nav-glass {
+            background: rgba(11, 15, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .side-glass {
+            background: rgba(11, 15, 20, 0.8);
+            backdrop-filter: blur(15px);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #4ade80, #22C55E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .neon-glow-green {
+            box-shadow: 0 0 20px -5px rgba(34, 197, 94, 0.3);
+        }
+        .input-glass {
+            background: rgba(34, 42, 51, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus-within {
+            background: rgba(34, 42, 51, 0.6);
+            border-color: rgba(34, 197, 94, 0.4);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- TopNavBar: Sticky with glassmorphic look -->
+<nav class="fixed top-0 w-full z-50 nav-glass flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-10">
+<span class="text-2xl font-extrabold tracking-tight text-gradient font-headline">AetherHealth</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-400 hover:text-primary transition-colors font-medium text-sm" href="#">AI Coach</a>
+<a class="text-slate-400 hover:text-primary transition-colors font-medium text-sm" href="#">Meal Plan</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/5 text-slate-400 transition-all focus-within:border-primary/40">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-40 lg:w-64 placeholder-slate-500" placeholder="Quick find..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full glass hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full glass hover:text-primary transition-all active:scale-95 relative">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-primary rounded-full neon-glow-green"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 overflow-hidden cursor-pointer hover:border-primary/50 transition-colors">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb4YnvtiNMsxWy1uqt5wDghP28CObI7qdqXTmJ55NZx4p42X57JfaIsJDG0ZRUphD04rGwBFl20iVX_H8flijKYggwywxAa6KEB6gMPAqFWnxauU9WTP-6FPg0dtrz0MXpeBCuBywP5AICLY1hA_MPzBCx27ZcErsECCD_O8QPOeVsA8bYncH7W6H6PHmPOOL3JiQDfqxcqaA9hCP6sLRoxS4UXC7gssgN0Mp4u_jtMeQaxwxd_WlCNDRBpHckt9vOdSNjP2jJmns"/>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen pt-20">
+<!-- SideNavBar: Deep dark glassmorphic -->
+<aside class="hidden lg:flex h-[calc(100vh-5rem)] w-64 side-glass border-r border-white/5 flex-col py-8 fixed left-0">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="biotech">biotech</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-200 font-headline">Aether AI</h3>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-label font-bold">Precision Health</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 bg-primary/10 text-primary rounded-xl px-4 py-3 border border-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-slate-200 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="biotech">biotech</span>
+<span class="font-manrope text-sm font-medium">Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-slate-200 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-manrope text-sm font-medium">Alternatives</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-slate-200 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="analytics">analytics</span>
+<span class="font-manrope text-sm font-medium">Analytics</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-2 pt-8">
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary py-3.5 rounded-2xl font-bold text-sm mb-6 flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+                    Generate Insight
+                </button>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-manrope text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span class="font-manrope text-sm font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-6 lg:p-12 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-14">
+<h1 class="text-5xl font-extrabold font-headline leading-tight mb-3">Good morning, <span class="text-gradient">Alchemist.</span></h1>
+<p class="text-slate-400 font-label text-base">Your metabolic markers are 4% more stable today. Optimal time for complex carbs: <span class="text-primary font-semibold">12:45 PM</span></p>
+</header>
+<!-- Quick Stats Panel: Glassmorphic with neon glows -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="glass rounded-3xl p-8 transition-all glass-hover neon-glow-green relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-[0.2em] mb-5">Calories Today</p>
+<div class="flex items-baseline gap-3 mb-6">
+<h2 class="text-5xl font-bold font-headline text-slate-100">1,402</h2>
+<span class="text-slate-500 text-sm font-medium">/ 2,200</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full neon-glow-green" style="width: 64%"></div>
+</div>
+</div>
+<div class="glass rounded-3xl p-8 transition-all glass-hover neon-glow-green relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-[0.2em] mb-5">Avg Health Score</p>
+<div class="flex items-baseline gap-3 mb-6">
+<h2 class="text-5xl font-bold font-headline text-secondary">88</h2>
+<span class="text-slate-400 text-sm font-semibold px-2 py-0.5 rounded bg-secondary/10">Optimal</span>
+</div>
+<div class="flex gap-1.5">
+<div class="h-1.5 flex-1 bg-secondary rounded-full shadow-[0_0_8px_rgba(255,185,95,0.4)]"></div>
+<div class="h-1.5 flex-1 bg-secondary rounded-full shadow-[0_0_8px_rgba(255,185,95,0.4)]"></div>
+<div class="h-1.5 flex-1 bg-secondary rounded-full shadow-[0_0_8px_rgba(255,185,95,0.4)]"></div>
+<div class="h-1.5 flex-1 bg-secondary rounded-full shadow-[0_0_8px_rgba(255,185,95,0.4)]"></div>
+<div class="h-1.5 flex-1 bg-white/5 rounded-full"></div>
+</div>
+</div>
+<div class="glass rounded-3xl p-8 transition-all glass-hover neon-glow-green relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-[0.2em] mb-5">Meals Tracked</p>
+<div class="flex items-baseline gap-3 mb-6">
+<h2 class="text-5xl font-bold font-headline text-slate-100">12</h2>
+<span class="text-slate-500 text-sm font-medium">this week</span>
+</div>
+<div class="flex items-center gap-2 py-1.5 px-3 rounded-xl bg-primary/10 w-fit">
+<span class="material-symbols-outlined text-primary text-[16px] font-bold" data-icon="trending_up">trending_up</span>
+<span class="text-primary text-xs font-bold">+12% vs last week</span>
+</div>
+</div>
+</section>
+<!-- Primary Input Module: Centered prominent glassmorphic -->
+<section class="mb-16">
+<div class="glass p-3 rounded-[2.5rem] max-w-4xl mx-auto shadow-2xl">
+<div class="flex flex-col md:flex-row items-center gap-3">
+<div class="flex-1 w-full input-glass rounded-[2rem] flex items-center group px-5">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-base py-5 placeholder-slate-500" placeholder="Search food or describe your meal..." type="text"/>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-8 py-5 rounded-[2rem] glass hover:bg-white/10 text-slate-200 transition-all active:scale-95 whitespace-nowrap">
+<span class="material-symbols-outlined text-primary" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-sm font-bold">Analyze Photo</span>
+</button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-8 py-5 rounded-[2rem] glass hover:bg-white/10 text-slate-200 transition-all active:scale-95 whitespace-nowrap">
+<span class="material-symbols-outlined text-primary" data-icon="barcode_scanner">barcode_scanner</span>
+<span class="text-sm font-bold">Scan Code</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity: Grid with subtle hover effect -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-10">
+<h3 class="text-3xl font-bold font-headline">Recent Insights</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-2 hover:translate-x-1 transition-transform">
+                        View History
+                        <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Featured Insight -->
+<div class="md:col-span-8 glass rounded-[2rem] overflow-hidden transition-all glass-hover">
+<div class="h-80 overflow-hidden relative">
+<img alt="Healthy salad" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="Vibrant mediterranean salad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV3U-KBuengMnpgjrzkHav7gvX6DbGRNC6XuY7sysEjxXDeLtK2ruHN7JqZ06PSQTjB5jSPrGKY20MqWHXJQOtKX5BOwc_dX6N0IewUhuK4tESQTHksYeXnKZDXumh4hoBtayHAescL7bFu9axxcDNc6kR1kvJTzP8mfCdw_SFiV8Hf9RQOnrBJDWKZqLkL4PCP9kN6AG4pnFshw32Hg7EZGv5kxHh2YRjK6LNQV3hJ6Cr2GuGH-rmSbvtEfPWZTk_cePY54UmX9Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0F14] via-transparent to-transparent"></div>
+<div class="absolute top-6 left-6 bg-primary text-on-primary px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20">Masterpiece</div>
+</div>
+<div class="p-10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-2xl font-bold font-headline mb-2">Avocado &amp; Pomegranate Bowl</h4>
+<p class="text-slate-500 text-sm font-medium">Analyzed 2 hours ago • <span class="text-primary font-bold">Health Score: 94</span></p>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl glass hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<p class="text-slate-400 text-base leading-relaxed mb-8 max-w-2xl">Excellent combination of monounsaturated fats and antioxidants. The fiber content will sustain your glucose levels for the next 4 hours of focused work.</p>
+<div class="flex flex-wrap gap-4">
+<div class="bg-white/5 border border-white/5 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary neon-glow-green"></span> 420 kcal
+                                </div>
+<div class="bg-white/5 border border-white/5 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(255,185,95,0.4)]"></span> 12g Protein
+                                </div>
+<div class="bg-white/5 border border-white/5 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.4)]"></span> 32g Fats
+                                </div>
+</div>
+</div>
+</div>
+<!-- Secondary Insights List -->
+<div class="md:col-span-4 space-y-6">
+<div class="glass rounded-3xl p-5 flex gap-5 transition-all glass-hover cursor-pointer">
+<div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 border border-white/10">
+<img alt="Salmon Dish" class="w-full h-full object-cover" data-alt="Pan-seared salmon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI0FsBeEqDqrANSnmCfEX0aMe4bUgmcl5OpBEfyAz6ZLA0seQwJuwjoopXgEKZ7ae0E7fDhBfaXGrbkbn6V7eaqkivGaUMrd5l8jZmPA5sgfgmcFxZg_umIq_mOBe8cYwuhseLyIx_h_0Cmgl6IMOJQpbI6CCjVu5FQpkg9aSxuScgRR_Ow0pXed5udIWy0sfBNVjqmNHQF-adjiM2y7qpIWlZzpbfy3YM8Rfbsb_v8rbcWpl6_jlohY0FAO1QglpLMQphY4j8WyM"/>
+</div>
+<div class="flex flex-col justify-center">
+<h5 class="font-bold text-base mb-1 group-hover:text-primary transition-colors">Wild Salmon Fillet</h5>
+<p class="text-sm text-slate-500 mb-3">Score: 82 • 310 kcal</p>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 w-fit">Omega-3 Boost</span>
+</div>
+</div>
+<div class="glass rounded-3xl p-5 flex gap-5 transition-all glass-hover cursor-pointer">
+<div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 border border-white/10">
+<img alt="Chocolate" class="w-full h-full object-cover" data-alt="Dark chocolate pieces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjWBxWPC2ybVCeFIAC9Y94QQP9hGdQFjV_9TjCxpyoLzCalNjT92UCkcYg010CKQR6JdF0VMsNruBUIuW4h_cjqL1nNh3FV0KDuQm-PBZTA_5yjqpAaY9Wqja7g7kkFzIjmcYu96RjSayK_87h1BBtNEAypxQW6kejUxy7U4kmfGBEwjkR28TCFK8QpLsWmANJAyCbMdDa50-Q7Jc9aQFWPk3B0S5kKlv_HA29WwjL_fbemz2umiJZVkr5vAKXh4muxjA7oz6gvvU"/>
+</div>
+<div class="flex flex-col justify-center">
+<h5 class="font-bold text-base mb-1 group-hover:text-error transition-colors">Dark Chocolate (85%)</h5>
+<p class="text-sm text-slate-500 mb-3">Score: 68 • 150 kcal</p>
+<span class="text-[10px] font-bold text-error bg-error/10 px-3 py-1 rounded-full border border-error/20 w-fit">Moderate Sugar</span>
+</div>
+</div>
+<div class="glass rounded-3xl p-5 flex gap-5 transition-all glass-hover cursor-pointer">
+<div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 border border-white/10">
+<img alt="Steak" class="w-full h-full object-cover" data-alt="Grilled ribeye steak" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDofIlMnHTV1IB4LVc1kmFYvfSNN4nVpCLvsSpmmOzRRldsLr8vfOYZ5r6V9_nTwiZBT_JDrtdSV3cwdD8FSIgN4WJoOOPnCuAMPR4q2mVm-YqDX5VhKfftVBnhbX1vsKp3LotTKoMJW2hvHVJ1WZeaZckoiDioU_23yNqUtqo8j3RBbTStRLIJ5Z71OCNOG141PolIk4M-6aYgewk4X9JIz7wowrJSVq18xC8PAkNKjoPCXUSCGO1YcwE5-3DAtGx2ab-sECHtYU"/>
+</div>
+<div class="flex flex-col justify-center">
+<h5 class="font-bold text-base mb-1 group-hover:text-secondary transition-colors">Grass-fed Ribeye</h5>
+<p class="text-sm text-slate-500 mb-3">Score: 75 • 480 kcal</p>
+<span class="text-[10px] font-bold text-secondary bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20 w-fit">High Protein</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-white/5 bg-[#06080a] py-12 px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<span class="text-lg font-bold text-gradient font-headline">AetherHealth AI</span>
+<p class="font-inter text-xs tracking-wide text-slate-500 mt-2 font-medium">© 2024 AetherHealth AI. Precision for Vitality.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="text-slate-500 hover:text-primary transition-colors font-medium text-xs underline decoration-primary/20 underline-offset-8" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary transition-colors font-medium text-xs underline decoration-primary/20 underline-offset-8" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-primary transition-colors font-medium text-xs underline decoration-primary/20 underline-offset-8" href="#">Health Disclaimer</a>
+<a class="text-slate-500 hover:text-primary transition-colors font-medium text-xs underline decoration-primary/20 underline-offset-8" href="#">API Documentation</a>
+</div>
+</div>
+</footer>
+</body></html>

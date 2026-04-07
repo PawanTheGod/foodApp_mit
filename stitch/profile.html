@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AetherHealth | Performance Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "background": "#0a0c10",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container": "#15191e",
+                        "surface-container-high": "#1c2127",
+                        "primary": "#4be277",
+                        "on-tertiary": "#68000a",
+                        "inverse-primary": "#006e2f",
+                        "surface-variant": "#2b3138",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#ffdad7",
+                        "tertiary": "#ffb4ae",
+                        "on-primary-fixed": "#002109",
+                        "surface-container-lowest": "#05070a",
+                        "primary-fixed": "#6bff8f",
+                        "secondary": "#ffb95f",
+                        "outline": "#869585",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary": "#003915",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary-container": "#860011",
+                        "inverse-surface": "#e0e2ea",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#22c55e",
+                        "surface": "#0a0c10",
+                        "on-surface": "#e0e2ea",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-tint": "#4ae176",
+                        "surface-container-low": "#0f1318",
+                        "inverse-on-surface": "#2d3136",
+                        "secondary-fixed": "#ffddb8",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-dim": "#0a0c10",
+                        "on-secondary": "#472a00",
+                        "surface-bright": "#2b2f35",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-secondary-container": "#5b3800",
+                        "outline-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "on-background": "#e0e2ea",
+                        "secondary-container": "#ee9800",
+                        "surface-container-highest": "#262b31",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ff8a83",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-green {
+            filter: drop-shadow(0 0 12px rgba(75, 226, 119, 0.4));
+        }
+        .glow-secondary {
+            filter: drop-shadow(0 0 12px rgba(255, 185, 95, 0.4));
+        }
+        .glass-panel {
+            background: rgba(21, 25, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .achievement-card {
+            background: linear-gradient(145deg, rgba(31, 35, 41, 0.4), rgba(15, 19, 24, 0.4));
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(75, 226, 119, 0.2);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 selection:text-primary min-h-screen">
+<nav class="fixed top-0 w-full z-50 bg-[#0a0c10]/80 backdrop-blur-md flex justify-between items-center px-8 py-5 border-b border-white/5">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-300 font-headline">AetherHealth</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-wide" href="#">AI Coach</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-wide" href="#">Meal Plan</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full border-2 border-background"></span>
+</button>
+<div class="h-9 w-9 rounded-full overflow-hidden ring-2 ring-primary/20 hover:ring-primary/50 transition-all cursor-pointer">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs0ccNOiAmFaHzHOhkZDtuPes3Pdji77bJGURp4E-Jz2q36RGnE1_S9HJtyl2QYjNmY7z6oMqYa83OEPdB9_K0y0RuvA7awmHPwwse0oqdCuUNf3FtJ9Hy2n8XP3AdICdGmcwGtNlxY_Ojw_DHl-iexmW7jNWPYxgy8yqlzhH7grNk07cj6q5k94YXe2VxGOdnJu-3xC764ZB8WX3GyIpt36zTxOmA6QGiFGR1JPn51FlPHrZ9E5YEs0u0wrP0LHUrLC_OitRA8SM"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-20">
+<aside class="h-[calc(100vh-80px)] w-64 border-r border-white/5 bg-[#0a0c10] sticky top-20 hidden md:flex flex-col py-10">
+<div class="px-8 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="biotech">biotech</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-white font-headline leading-none mb-1">Aether AI</h2>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Precision Health</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-primary/10 text-primary rounded-xl px-4 py-3 border border-primary/20 group shadow-[0_0_20px_rgba(75,226,119,0.1)]" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-bold text-sm">Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-medium text-sm">Alternatives</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform" data-icon="query_stats">query_stats</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full py-3.5 px-4 bg-primary text-on-primary font-bold rounded-xl transition-all hover:brightness-110 active:scale-[0.98] shadow-[0_8px_24px_rgba(75,226,119,0.3)] text-sm tracking-tight">
+                    Generate Insight
+                </button>
+<div class="flex flex-col gap-1 border-t border-white/5 pt-6">
+<a class="flex items-center gap-3 text-slate-500 px-2 py-1.5 hover:text-primary text-xs font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-2 py-1.5 hover:text-primary text-xs font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 p-8 lg:p-12 overflow-x-hidden bg-gradient-to-br from-background to-[#0f1115]">
+<header class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline text-on-background tracking-tight mb-3">Performance <span class="text-primary">Vitals</span></h1>
+<p class="text-slate-400 max-w-xl font-medium leading-relaxed">Advanced biometrics and nutritional forecasting. Your metabolic efficiency is up <span class="text-primary font-bold">4.2%</span> this week.</p>
+</div>
+<div class="flex gap-3">
+<button class="glass-panel px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white hover:border-white/20 transition-all">Export Report</button>
+<button class="bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl">
+<span class="material-symbols-outlined text-slate-300" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- User Summary Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<div class="lg:col-span-4 glass-panel p-10 rounded-3xl relative group overflow-hidden">
+<div class="relative z-10">
+<span class="text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-6 block">Daily Intake</span>
+<div class="flex items-baseline gap-3 mb-8">
+<span class="text-6xl font-black font-headline text-white tracking-tighter">2,450</span>
+<span class="text-slate-500 font-bold text-lg">kcal</span>
+</div>
+<div class="space-y-6">
+<div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-green-300 h-full rounded-full glow-green" style="width: 78%"></div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<span class="text-[10px] text-slate-500 uppercase font-black block mb-1">Protein</span>
+<span class="text-sm font-bold text-white">160g</span>
+</div>
+<div>
+<span class="text-[10px] text-slate-500 uppercase font-black block mb-1">Carbs</span>
+<span class="text-sm font-bold text-white">210g</span>
+</div>
+<div>
+<span class="text-[10px] text-slate-500 uppercase font-black block mb-1">Fats</span>
+<span class="text-sm font-bold text-white">65g</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -right-16 -bottom-16 w-48 h-48 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all duration-700"></div>
+</div>
+<div class="lg:col-span-4 glass-panel p-10 rounded-3xl relative group overflow-hidden">
+<div class="relative z-10">
+<span class="text-secondary text-[10px] font-black uppercase tracking-[0.2em] mb-6 block">Weekly Average</span>
+<div class="flex items-baseline gap-3 mb-8">
+<span class="text-6xl font-black font-headline text-white tracking-tighter">2,120</span>
+<span class="text-slate-500 font-bold text-lg">kcal</span>
+</div>
+<div class="flex items-center gap-3 bg-secondary/10 border border-secondary/20 w-fit px-4 py-2 rounded-2xl">
+<span class="material-symbols-outlined text-secondary text-base font-black" data-icon="trending_down">trending_down</span>
+<span class="text-secondary font-black text-xs uppercase tracking-widest">12% Lower</span>
+</div>
+<div class="mt-8">
+<p class="text-xs text-slate-400 leading-relaxed font-medium">Consistent calorie deficit maintained over the last 5 days. Energy levels remaining stable.</p>
+</div>
+</div>
+<div class="absolute -right-16 -top-16 w-48 h-48 bg-secondary/5 rounded-full blur-[80px] group-hover:bg-secondary/15 transition-all duration-700"></div>
+</div>
+<div class="lg:col-span-4 glass-panel p-10 rounded-3xl flex flex-col justify-between relative group overflow-hidden border-primary/10">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-bold font-headline text-lg">Health Score</h3>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<span class="text-6xl font-black font-headline text-primary">88</span>
+<span class="text-[10px] block text-slate-500 font-black uppercase tracking-widest mt-2">Optimum Range</span>
+</div>
+<div class="text-right">
+<div class="flex -space-x-2 mb-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center text-[10px] font-bold">A</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center text-[10px] font-bold">B</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-primary/20 text-primary flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+<span class="text-[10px] text-slate-500 font-medium">Top 5% Users</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/5 relative z-10">
+<p class="text-[11px] text-slate-400 leading-relaxed italic font-medium">
+                            "Largest meal recommended 45m earlier for peak efficiency."
+                        </p>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+</div>
+</section>
+<!-- Charts Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<div class="lg:col-span-7 glass-panel p-10 rounded-3xl">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1 text-white">Calories per Day</h3>
+<p class="text-xs text-slate-500 font-medium tracking-tight">Weekly energy expenditure breakdown</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-lg border border-primary/20">WEEKLY</span>
+<span class="px-3 py-1 bg-white/5 text-slate-400 text-[10px] font-black rounded-lg border border-white/5">MONTHLY</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-56 gap-4">
+<!-- Monday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[60%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">MON</span>
+</div>
+<!-- Tuesday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[85%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">TUE</span>
+</div>
+<!-- Wednesday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[45%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">WED</span>
+</div>
+<!-- Thursday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[70%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">THU</span>
+</div>
+<!-- Friday (Today) -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[95%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-2xl h-full shadow-[0_0_25px_rgba(75,226,119,0.4)]"></div>
+</div>
+<span class="text-[10px] text-primary font-black mt-4">FRI</span>
+</div>
+<!-- Saturday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[65%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">SAT</span>
+</div>
+<!-- Sunday -->
+<div class="flex-1 group flex flex-col items-center">
+<div class="w-full bg-white/5 rounded-2xl relative h-[80%] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-white/10 rounded-2xl h-full transition-all group-hover:bg-primary/30"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-black mt-4 group-hover:text-primary transition-colors">SUN</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 glass-panel p-10 rounded-3xl flex flex-col overflow-hidden relative">
+<div class="flex justify-between items-center mb-10">
+<h3 class="font-bold font-headline text-xl text-white">Health Score Trend</h3>
+<div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-xl" data-icon="insights">insights</span>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center relative min-h-[200px]">
+<svg class="w-full h-full max-h-40 overflow-visible" viewbox="0 0 400 100">
+<path class="drop-shadow-[0_0_12px_rgba(75,226,119,0.5)]" d="M0,80 Q50,70 100,50 T200,60 T300,20 T400,30" fill="none" stroke="url(#lineGradient)" stroke-linecap="round" stroke-width="5"></path>
+<defs>
+<lineargradient id="lineGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#4be277;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#4be277;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<circle class="glow-green" cx="300" cy="20" fill="#4be277" r="7"></circle>
+<circle cx="300" cy="20" fill="#4be277" fill-opacity="0.1" r="15"></circle>
+</svg>
+<!-- Marker line -->
+<div class="absolute bottom-0 left-[300px] w-[2px] h-[120px] bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+<div class="grid grid-cols-2 gap-6 mt-10">
+<div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+<span class="text-[10px] text-slate-500 font-black uppercase tracking-widest block mb-1">Peak Score</span>
+<span class="text-2xl font-black text-white">94</span>
+</div>
+<div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+<span class="text-[10px] text-slate-500 font-black uppercase tracking-widest block mb-1">Avg Improvement</span>
+<span class="text-2xl font-black text-primary">+8%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievements Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h2 class="text-2xl font-bold font-headline text-white">Achievements</h2>
+<p class="text-xs text-slate-500 font-medium mt-1">Gamified performance milestones</p>
+</div>
+<a class="text-primary text-[10px] font-black uppercase tracking-[0.2em] hover:brightness-110 transition-all border-b-2 border-primary/20 pb-1" href="#">View All Milestones</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<!-- Achievement 1 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center">
+<div class="hexagon w-16 h-18 bg-primary/20 flex items-center justify-center mb-6 relative group">
+<div class="hexagon w-[85%] h-[85%] bg-primary/10 flex items-center justify-center border border-primary/30 shadow-[0_0_20px_rgba(75,226,119,0.3)]">
+<span class="material-symbols-outlined text-primary text-3xl glow-green" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-white">10 Day Streak</h4>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-tight">Consistency Master</p>
+</div>
+<!-- Achievement 2 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center">
+<div class="hexagon w-16 h-18 bg-secondary/20 flex items-center justify-center mb-6 relative group">
+<div class="hexagon w-[85%] h-[85%] bg-secondary/10 flex items-center justify-center border border-secondary/30 shadow-[0_0_20px_rgba(255,185,95,0.3)]">
+<span class="material-symbols-outlined text-secondary text-3xl glow-secondary" data-icon="shield_moon" style="font-variation-settings: 'FILL' 1;">shield_moon</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-white">Sleep Titan</h4>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-tight">8h Avg. Rest</p>
+</div>
+<!-- Achievement 3 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center">
+<div class="hexagon w-16 h-18 bg-blue-500/20 flex items-center justify-center mb-6 relative group">
+<div class="hexagon w-[85%] h-[85%] bg-blue-500/10 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+<span class="material-symbols-outlined text-blue-400 text-3xl" data-icon="water_drop" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-white">Hydration 2K</h4>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-tight">2L Daily Intake</p>
+</div>
+<!-- Locked 1 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center opacity-40">
+<div class="hexagon w-16 h-18 bg-slate-800 flex items-center justify-center mb-6">
+<div class="hexagon w-[85%] h-[85%] bg-slate-900 flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-slate-600 text-2xl" data-icon="lock">lock</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-slate-400">Iron Lung</h4>
+<p class="text-[10px] text-slate-600 font-bold uppercase tracking-tight">Locked</p>
+</div>
+<!-- Locked 2 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center opacity-40">
+<div class="hexagon w-16 h-18 bg-slate-800 flex items-center justify-center mb-6">
+<div class="hexagon w-[85%] h-[85%] bg-slate-900 flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-slate-600 text-2xl" data-icon="lock">lock</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-slate-400">Macro Ace</h4>
+<p class="text-[10px] text-slate-600 font-bold uppercase tracking-tight">Locked</p>
+</div>
+<!-- Locked 3 -->
+<div class="achievement-card p-8 rounded-3xl flex flex-col items-center text-center opacity-40">
+<div class="hexagon w-16 h-18 bg-slate-800 flex items-center justify-center mb-6">
+<div class="hexagon w-[85%] h-[85%] bg-slate-900 flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-slate-600 text-2xl" data-icon="lock">lock</span>
+</div>
+</div>
+<h4 class="text-sm font-black font-headline mb-1 text-slate-400">Zen State</h4>
+<p class="text-[10px] text-slate-600 font-bold uppercase tracking-tight">Locked</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="bg-[#05070a] w-full border-t border-white/5 mt-auto">
+<div class="max-w-7xl mx-auto px-8 py-14 flex flex-col md:flex-row justify-between items-center gap-10">
+<div class="text-center md:text-left">
+<span class="text-lg font-black text-white block mb-2 font-headline tracking-tight">AetherHealth AI</span>
+<p class="text-slate-500 font-medium text-[11px] tracking-wide">© 2024 AetherHealth AI. Precision for Vitality.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="text-slate-500 hover:text-primary transition-all font-bold text-[10px] tracking-widest uppercase" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary transition-all font-bold text-[10px] tracking-widest uppercase" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-primary transition-all font-bold text-[10px] tracking-widest uppercase" href="#">Health Disclaimer</a>
+<a class="text-slate-500 hover:text-primary transition-all font-bold text-[10px] tracking-widest uppercase" href="#">API Documentation</a>
+</div>
+</div>
+</footer>
+</body></html>
